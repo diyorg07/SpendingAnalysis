@@ -15,6 +15,10 @@ using LightNap.Core.Public.Services;
 using LightNap.Core.Services;
 using LightNap.Core.Users.Interfaces;
 using LightNap.Core.Users.Services;
+using LightNap.Core.PlaidAccounts.Interfaces;
+using LightNap.Core.PlaidAccounts.Services;
+using LightNap.Core.PlaidConnections.Interfaces;
+using LightNap.Core.PlaidConnections.Services;
 using LightNap.DataProviders.Sqlite.Extensions;
 using LightNap.DataProviders.SqlServer.Extensions;
 using LightNap.WebApi.Authorization;
@@ -52,6 +56,8 @@ namespace LightNap.WebApi.Extensions
             services.AddScoped<IPublicService, PublicService>();
             services.AddScoped<IClaimsService, ClaimsService>();
             services.AddScoped<IRolesService, RolesService>();
+            services.AddScoped<IPlaidConnectionService, PlaidConnectionService>();
+            services.AddScoped<IPlaidAccountService, PlaidAccountService>();
 
             return services;
         }

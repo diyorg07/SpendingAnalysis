@@ -1,0 +1,44 @@
+
+<p-card header="Get">
+  <api-response [apiResponse]="plaidConnection$" errorMessage="Error loading" loadingMessage="Loading...">
+    <ng-template #success let-plaidConnection>
+      <div class="flex gap-1 mb-1">
+        <p-button [routerLink]="['..']" icon="pi pi-arrow-up" label="See all" />
+        <p-button [routerLink]="['..', id(), 'edit']" icon="pi pi-pencil" label="Edit" />
+      </div>
+      <div class="w-[30rem] flex flex-col gap-5">
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">Id</label>
+          <div>{{ plaidConnection.id }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">UserId</label>
+          <div>{{ plaidConnection.userId }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">AccessToken</label>
+          <div>{{ plaidConnection.accessToken }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">ItemId</label>
+          <div>{{ plaidConnection.itemId }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">CreatedDate</label>
+          <div>{{ plaidConnection.createdDate }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">LastSyncDate</label>
+          <div>{{ plaidConnection.lastSyncDate }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">IsActive</label>
+          <div>{{ plaidConnection.isActive }}</div>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template #null>
+      <p class="text-red-500">This item was not found</p>
+    </ng-template>
+  </api-response>
+</p-card>

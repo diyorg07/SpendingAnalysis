@@ -1,0 +1,89 @@
+
+<p-card header="All">
+  <div class="flex gap-1 mb-1">
+    <p-button [routerLink]="['create']" severity="success" icon="pi pi-plus" label="Create" />
+  </div>
+
+  <api-response [apiResponse]="searchResults$" errorMessage="Error loading items" loadingMessage="Loading items...">
+    <ng-template #success let-searchResults>
+      <p-panel header="Filters" [formGroup]="form" [toggleable]="true" [collapsed]="true" styleClass="mb-2">
+        <div class="flex flex-wrap gap-2">
+          <div class="w-[16rem]">
+            <label for="plaidConnectionId">PlaidConnectionId</label>
+            <p-inputNumber id="plaidConnectionId" formControlName="plaidConnectionId" styleClass="w-full" />
+          </div>
+          <div class="w-[16rem]">
+            <label for="accountId">AccountId</label>
+            <input pInputText id="accountId" formControlName="accountId" class="w-full" />
+          </div>
+          <div class="w-[16rem]">
+            <label for="name">Name</label>
+            <input pInputText id="name" formControlName="name" class="w-full" />
+          </div>
+          <div class="w-[16rem]">
+            <label for="type">Type</label>
+            <input pInputText id="type" formControlName="type" class="w-full" />
+          </div>
+          <div class="w-[16rem]">
+            <label for="subtype">Subtype</label>
+            <input pInputText id="subtype" formControlName="subtype" class="w-full" />
+          </div>
+          <div class="w-[16rem]">
+            <label for="balance">Balance</label>
+            <p-inputNumber id="balance" formControlName="balance" styleClass="w-full" mode="decimal" [minFractionDigits]="2" />
+          </div>
+          <div class="w-[16rem]">
+            <label for="lastUpdated">LastUpdated</label>
+            <p-datepicker id="lastUpdated" formControlName="lastUpdated" [showTime]="true" [showIcon]="true" />
+          </div>
+          <div class="w-[16rem]">
+            <p-button label="Reset" icon="pi pi-refresh" (click)="this.form.reset()" severity="danger" />
+          </div>
+        </div>
+      </p-panel>
+
+      <p-table
+        [value]="searchResults.data"
+        [paginator]="true"
+        [rows]="pageSize"
+        [totalRecords]="searchResults.totalCount"
+        [lazy]="true"
+        (onLazyLoad)="onLazyLoad($event)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th></th>
+            <th>Id</th>
+            <th>PlaidConnectionId</th>
+            <th>AccountId</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Subtype</th>
+            <th>Balance</th>
+            <th>LastUpdated</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-plaidAccount>
+          <tr>
+            <td>
+              <p-button [routerLink]="[plaidAccount.id]" icon="pi pi-eye" />
+            </td>
+            <td>{{plaidAccount.id}}</td>
+            <td>{{plaidAccount.plaidConnectionId | number}}</td>
+            <td>{{plaidAccount.accountId}}</td>
+            <td>{{plaidAccount.name}}</td>
+            <td>{{plaidAccount.type}}</td>
+            <td>{{plaidAccount.subtype}}</td>
+            <td>{{plaidAccount.balance | number}}</td>
+            <td>{{plaidAccount.lastUpdated | date : 'long'}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="100%">There are no items.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </ng-template>
+  </api-response>
+</p-card>

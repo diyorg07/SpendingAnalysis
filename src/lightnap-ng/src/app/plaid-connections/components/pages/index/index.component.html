@@ -1,0 +1,85 @@
+
+<p-card header="All">
+  <div class="flex gap-1 mb-1">
+    <p-button [routerLink]="['create']" severity="success" icon="pi pi-plus" label="Create" />
+  </div>
+
+  <api-response [apiResponse]="searchResults$" errorMessage="Error loading items" loadingMessage="Loading items...">
+    <ng-template #success let-searchResults>
+      <p-panel header="Filters" [formGroup]="form" [toggleable]="true" [collapsed]="true" styleClass="mb-2">
+        <div class="flex flex-wrap gap-2">
+          <div class="w-[16rem]">
+            <label for="userId">UserId</label>
+            <input pInputText id="userId" formControlName="userId" class="w-full" />
+          </div>
+          <div class="w-[16rem]">
+            <label for="accessToken">AccessToken</label>
+            <input pInputText id="accessToken" formControlName="accessToken" class="w-full" />
+          </div>
+          <div class="w-[16rem]">
+            <label for="itemId">ItemId</label>
+            <input pInputText id="itemId" formControlName="itemId" class="w-full" />
+          </div>
+          <div class="w-[16rem]">
+            <label for="createdDate">CreatedDate</label>
+            <p-datepicker id="createdDate" formControlName="createdDate" [showTime]="true" [showIcon]="true" />
+          </div>
+          <div class="w-[16rem]">
+            <label for="lastSyncDate">LastSyncDate</label>
+            <p-datepicker id="lastSyncDate" formControlName="lastSyncDate" [showTime]="true" [showIcon]="true" />
+          </div>
+          <div class="w-[16rem]">
+            <div class="flex gap-2">
+              <p-checkbox inputId="isActive" formControlName="isActive" [binary]="true" />
+              <label for="isActive">IsActive</label>
+            </div>
+          </div>
+          <div class="w-[16rem]">
+            <p-button label="Reset" icon="pi pi-refresh" (click)="this.form.reset()" severity="danger" />
+          </div>
+        </div>
+      </p-panel>
+
+      <p-table
+        [value]="searchResults.data"
+        [paginator]="true"
+        [rows]="pageSize"
+        [totalRecords]="searchResults.totalCount"
+        [lazy]="true"
+        (onLazyLoad)="onLazyLoad($event)"
+      >
+        <ng-template pTemplate="header">
+          <tr>
+            <th></th>
+            <th>Id</th>
+            <th>UserId</th>
+            <th>AccessToken</th>
+            <th>ItemId</th>
+            <th>CreatedDate</th>
+            <th>LastSyncDate</th>
+            <th>IsActive</th>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="body" let-plaidConnection>
+          <tr>
+            <td>
+              <p-button [routerLink]="[plaidConnection.id]" icon="pi pi-eye" />
+            </td>
+            <td>{{plaidConnection.id}}</td>
+            <td>{{plaidConnection.userId}}</td>
+            <td>{{plaidConnection.accessToken}}</td>
+            <td>{{plaidConnection.itemId}}</td>
+            <td>{{plaidConnection.createdDate | date : 'long'}}</td>
+            <td>{{plaidConnection.lastSyncDate | date : 'long'}}</td>
+            <td>{{plaidConnection.isActive}}</td>
+          </tr>
+        </ng-template>
+        <ng-template pTemplate="emptymessage">
+          <tr>
+            <td colspan="100%">There are no items.</td>
+          </tr>
+        </ng-template>
+      </p-table>
+    </ng-template>
+  </api-response>
+</p-card>

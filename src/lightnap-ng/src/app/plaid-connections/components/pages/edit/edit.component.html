@@ -1,0 +1,46 @@
+
+<p-card header="Edit">
+  <api-response [apiResponse]="plaidConnection$" errorMessage="Error loading" loadingMessage="Loading...">
+    <ng-template #success let-plaidConnection>
+      <div class="flex gap-1 mb-1">
+        <p-button [routerLink]="['../..']" icon="pi pi-arrow-up" label="See all" />
+        <p-button [routerLink]="['..']" icon="pi pi-arrow-left" label="Back to item" />
+        <p-button (onClick)="deleteClicked($event)" severity="danger" icon="pi pi-trash" label="Delete" />
+        <confirm-popup key="delete" confirmSeverity="danger" confirmIcon="pi pi-trash" />
+      </div>
+      <form [formGroup]="form" (ngSubmit)="saveClicked()" autocomplete="off">
+        <div class="w-[30rem] flex flex-col gap-5">
+          <div class="flex flex-col gap-2">
+            <label for="userId" class="text-xl">UserId</label>
+            <input pInputText id="userId" formControlName="userId" class="w-full" />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="accessToken" class="text-xl">AccessToken</label>
+            <input pInputText id="accessToken" formControlName="accessToken" class="w-full" />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="itemId" class="text-xl">ItemId</label>
+            <input pInputText id="itemId" formControlName="itemId" class="w-full" />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="createdDate" class="text-xl">CreatedDate</label>
+            <p-datepicker id="createdDate" formControlName="createdDate" [showTime]="true" [showIcon]="true" />
+          </div>
+          <div class="flex flex-col gap-2">
+            <label for="lastSyncDate" class="text-xl">LastSyncDate</label>
+            <p-datepicker id="lastSyncDate" formControlName="lastSyncDate" [showTime]="true" [showIcon]="true" />
+          </div>
+          <div class="flex flex-col gap-2">
+            <div class="flex gap-2">
+              <p-checkbox inputId="isActive" formControlName="isActive" [binary]="true" />
+              <label for="isActive">IsActive</label>
+            </div>
+          </div>
+
+          <error-list [errors]="errors" />
+          <p-button type="submit" label="Save" icon="pi pi-save" severity="success" [disabled]="!form.valid" />
+        </div>
+      </form>
+    </ng-template>
+  </api-response>
+</p-card>

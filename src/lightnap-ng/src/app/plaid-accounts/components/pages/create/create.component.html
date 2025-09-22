@@ -1,0 +1,42 @@
+
+<p-card header="Create">
+  <div class="flex gap-1 mb-1">
+    <p-button [routerLink]="['..']" icon="pi pi-arrow-up" label="See all" />
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="createClicked()" autocomplete="off">
+    <div class="w-[30rem] flex flex-col gap-5">
+      <div class="flex flex-col gap-2">
+        <label for="plaidConnectionId" class="text-xl">PlaidConnectionId</label>
+        <p-inputNumber id="plaidConnectionId" formControlName="plaidConnectionId" styleClass="w-full" />
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="accountId" class="text-xl">AccountId</label>
+        <input pInputText id="accountId" formControlName="accountId" class="w-full" />
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="name" class="text-xl">Name</label>
+        <input pInputText id="name" formControlName="name" class="w-full" />
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="type" class="text-xl">Type</label>
+        <input pInputText id="type" formControlName="type" class="w-full" />
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="subtype" class="text-xl">Subtype</label>
+        <input pInputText id="subtype" formControlName="subtype" class="w-full" />
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="balance" class="text-xl">Balance</label>
+        <p-inputNumber id="balance" formControlName="balance" styleClass="w-full" mode="decimal" [minFractionDigits]="2" />
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="lastUpdated" class="text-xl">LastUpdated</label>
+        <p-datepicker id="lastUpdated" formControlName="lastUpdated" [showTime]="true" [showIcon]="true" />
+      </div>
+
+      <error-list [errors]="errors" />
+      <p-button type="submit" label="Create" icon="pi pi-save" severity="success" [disabled]="!form.valid" />
+    </div>
+  </form>
+</p-card>

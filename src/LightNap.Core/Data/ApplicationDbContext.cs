@@ -72,5 +72,15 @@ namespace LightNap.Core.Data
             configurationBuilder.Properties<BrowserSettingsDto>()
                 .HaveConversion<BrowserSettingsValueConverter>();
         }
+
+        /// <summary>
+        /// Plaid connections in the DB.
+        /// </summary>
+        public DbSet<PlaidConnection> PlaidConnections { get; set; } = null!;
+
+        /// <summary>
+        /// Plaid accounts in the DB.
+        /// </summary>
+        public DbSet<PlaidAccount> PlaidAccounts { get; set; } = null!;
     }
 }

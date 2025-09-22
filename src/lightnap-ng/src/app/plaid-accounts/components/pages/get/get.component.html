@@ -1,0 +1,48 @@
+
+<p-card header="Get">
+  <api-response [apiResponse]="plaidAccount$" errorMessage="Error loading" loadingMessage="Loading...">
+    <ng-template #success let-plaidAccount>
+      <div class="flex gap-1 mb-1">
+        <p-button [routerLink]="['..']" icon="pi pi-arrow-up" label="See all" />
+        <p-button [routerLink]="['..', id(), 'edit']" icon="pi pi-pencil" label="Edit" />
+      </div>
+      <div class="w-[30rem] flex flex-col gap-5">
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">Id</label>
+          <div>{{ plaidAccount.id }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">PlaidConnectionId</label>
+          <div>{{ plaidAccount.plaidConnectionId }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">AccountId</label>
+          <div>{{ plaidAccount.accountId }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">Name</label>
+          <div>{{ plaidAccount.name }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">Type</label>
+          <div>{{ plaidAccount.type }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">Subtype</label>
+          <div>{{ plaidAccount.subtype }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">Balance</label>
+          <div>{{ plaidAccount.balance }}</div>
+        </div>
+        <div class="flex flex-col gap-2">
+          <label class="font-semibold">LastUpdated</label>
+          <div>{{ plaidAccount.lastUpdated }}</div>
+        </div>
+      </div>
+    </ng-template>
+    <ng-template #null>
+      <p class="text-red-500">This item was not found</p>
+    </ng-template>
+  </api-response>
+</p-card>
